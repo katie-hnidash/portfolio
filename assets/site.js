@@ -52,9 +52,9 @@
   }
   var root=document.getElementById('projects');
   if(root)(window.PROJECTS||[]).forEach(function(p){
-    var s=el('section','project'),h=el('header'),d=el('div');
-    h.appendChild(both(el('h2'),p.title));
-    if(p.client)d.appendChild(both(el('p','client'),p.client));
+    var s=el('section','project'),h=el('header','ph'),d=el('div');
+    h.appendChild(both(el('h2'),p.client||p.title));
+    if(p.type)d.appendChild(both(el('p','type'),p.type));
     if(p.about)d.appendChild(both(el('p','about'),p.about));
     h.appendChild(d);s.appendChild(h);
     p.rows.forEach(function(row){
