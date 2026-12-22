@@ -71,6 +71,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* postrow: усе в стрічці однакової висоти з карткою поста 4:5 */
 .strip.postrow .item{height:calc(var(--cardw)*1.25);width:auto}
 .strip.cards.wide .item{width:auto;height:min(62vh,540px)}
+/* small: дрібніші картки, напр. екрани застосунку */
+.strip.cards.small .item{width:calc(var(--cardw)*.68)}
 .sbtn{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(29,17,64,.25);font-size:26px;line-height:1;display:none}
 .sbtn.p{left:-8px}.sbtn.n{right:-8px}
 @media(hover:hover){.sbtn{display:block}.at-start .sbtn.p,.at-end .sbtn.n{display:none}}
@@ -158,6 +160,7 @@ hr{border:0;border-top:1px solid #000;opacity:.2;width:140px!important;margin:66
  .strip.cards .item{width:var(--cardw)}
  .strip.postrow .item{height:calc(var(--cardw)*1.25);width:auto}
  .strip.cards.wide .item{width:84vw;height:auto}
+ .strip.cards.small .item{width:32vw}
  .g{gap:8px}.t{gap:8px}
  .g.crop{grid-template-columns:1fr;gap:16px}
  .arr{top:auto;bottom:-18px;z-index:1}

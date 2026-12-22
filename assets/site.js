@@ -73,7 +73,7 @@
           if(row.year){h3.appendChild(both(el('span'),row.label));var yr=el('span','yr');yr.textContent=row.year;h3.appendChild(yr)}
           else both(h3,row.label);
           s.appendChild(h3);return}
-        var st=el('div','strip'+(row.card?' cards'+(row.card[0]>row.card[1]?' wide':''):'')+(row.h==='post'?' postrow':'')),rail=el('div','rail');
+        var st=el('div','strip'+(row.card?' cards'+(row.card[0]>row.card[1]?' wide':''):'')+(row.h==='post'?' postrow':'')+(row.h==='small'?' small':'')),rail=el('div','rail');
         /* card: усі картки стрічки одного розміру, напр. [3,4] */
         row.strip.forEach(function(m){var b=media(m);b.style.flex='';if(row.card)b.style.aspectRatio=row.card.join('/');rail.appendChild(b)});
         st.appendChild(rail);
