@@ -71,6 +71,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sbtn{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(29,17,64,.25);font-size:26px;line-height:1;display:none}
 .sbtn.p{left:-8px}.sbtn.n{right:-8px}
 @media(hover:hover){.sbtn{display:block}.at-start .sbtn.p,.at-end .sbtn.n{display:none}}
+.row.fit{flex-direction:column;gap:clamp(40px,5vw,80px);margin-bottom:clamp(40px,5vw,80px)}
+.row.fit .item{flex:none!important;width:min(100%,calc((100svh - var(--bar) - var(--nav,0px) - 88px)*16/9))}
+.row.spread{justify-content:space-evenly;gap:clamp(24px,4vw,72px)}
+.row.spread .item{flex:none!important;height:calc(100svh - var(--bar) - var(--nav,0px) - 120px);max-height:820px;width:auto}
 .toggle{position:absolute;left:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center}
 .toggle svg{width:16px;height:16px;fill:var(--ink)}
 .contact{margin-top:clamp(72px,10vw,150px);background:var(--lilac);padding:clamp(48px,7vw,104px) var(--pad)}
@@ -141,6 +145,8 @@ hr{border:0;border-top:1px solid #000;opacity:.2;width:140px!important;margin:66
  .ph{grid-template-columns:1fr}
  .row{max-width:none!important;flex-direction:column}
  .row .item{flex:none!important;width:100%}
+ .row.spread .item{height:auto;width:72vw;max-height:none}
+ .row.spread{justify-content:flex-start}
  .row.swipe{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
  .row.swipe .item{width:68vw;scroll-snap-align:start}
  .rail .item{height:auto;width:72vw}

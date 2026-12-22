@@ -65,6 +65,8 @@
     h.appendChild(d);s.appendChild(h);
     p.rows.forEach(function(row){
       /* рядок може бути об'єктом: {label:…} – підзаголовок, {strip:[…]} – стрічка, яку гортають убік */
+      /* {items:[…], fit:true} – кожне відео на весь екран; {items:[…], spread:true} – рівномірно по ширині */
+      var extra='';if(row.items){extra=(row.fit?' fit':'')+(row.spread?' spread':'');row=row.items}
       if(!Array.isArray(row)){
         if(row.label){s.appendChild(both(el('h3','rowlabel'+(row.stage?' stage':'')),row.label));return}
         var st=el('div','strip'+(row.card?' cards'+(row.card[0]>row.card[1]?' wide':''):'')),rail=el('div','rail');
@@ -78,8 +80,8 @@
         s.appendChild(st);return;
       }
       var tall=row.length>1&&row.every(function(m){return m.size[0]<=m.size[1]});
-      var w=el('div','row'+(tall?' swipe':'')),sum=row.reduce(function(a,m){return a+m.size[0]/m.size[1]},0);
-      w.style.maxWidth='calc('+sum.toFixed(3)+' * 86vh)';
+      var w=el('div','row'+(tall?' swipe':'')+extra),sum=row.reduce(function(a,m){return a+m.size[0]/m.size[1]},0);
+      if(!extra)w.style.maxWidth='calc('+sum.toFixed(3)+' * 86vh)';
       row.forEach(function(m){w.appendChild(media(m))});s.appendChild(w);
     });
     return s;
