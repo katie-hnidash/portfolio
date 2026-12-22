@@ -13,7 +13,7 @@
   function apply(){
     var t=T[lang];document.documentElement.lang=lang;
     document.title=document.body.dataset.page==='old'?t.titleOld:t.titleNew;
-    $('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});
+    $('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});$('[data-ta]').forEach(function(e){e.alt=t[e.dataset.ta]});
     $('[data-uk]').forEach(function(e){e.textContent=e.dataset[lang]||e.dataset.uk});
     $('[data-l]').forEach(function(e){e.setAttribute('aria-label',t[e.dataset.l])});
     if(window.NAV_RELABEL)window.NAV_RELABEL();

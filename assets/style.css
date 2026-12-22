@@ -22,7 +22,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lang button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
 /* Нова сторінка */
-.hero{padding:clamp(40px,6vw,96px) var(--pad) clamp(28px,3.6vw,52px)}
+.hero{padding:clamp(40px,6vw,96px) var(--pad) clamp(28px,3.6vw,52px);display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
+.hero .me{flex:0 0 auto;width:clamp(76px,9.5vw,148px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#eeebf5}
 .hero h1{font-weight:750;font-size:clamp(34px,5.2vw,76px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
 .hero p{font-size:clamp(18px,1.7vw,24px);margin-top:10px;color:var(--soft)}
 .cats{position:sticky;top:var(--bar);z-index:15;background:var(--paper);padding:10px var(--pad) 12px;border-bottom:1px solid #e6e2ef}
