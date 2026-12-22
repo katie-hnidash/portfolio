@@ -10,7 +10,11 @@
    cover – обкладинка проєкту в сітці (16:9), без неї береться перша картинка
    {items:[…], fit:true} – кожне відео окремо на весь екран; {items:[…], spread:true} – в один ряд рівномірно по ширині
    {strip:[…]} – стрічка, яку гортають убік; card:[3,4] – усі картки стрічки одного розміру */
-window.SECTIONS=[{"id": "identity", "uk": "Айдентика", "en": "Identity"}, {"id": "events", "uk": "Івенти", "en": "Events"}, {"id": "posts", "uk": "Пости", "en": "Posts"}, {"id": "motion", "uk": "Motion video", "en": "Motion video"}, {"id": "merch", "uk": "Мерч SET University", "en": "SET University merch"}];
+window.SECTIONS=[{"id": "identity", "uk": "Айдентика", "en": "Identity"},
+  {"id": "events", "uk": "Івенти", "en": "Events"},
+  {"id": "posts", "uk": "Пости", "en": "Posts"},
+  {"id": "motion", "uk": "Motion video", "en": "Motion video"},
+  {"id": "merch", "uk": "Мерч SET University", "en": "SET University merch"}];
 
 window.PROJECTS=[
   {"client": "IronCyber", "cover": "media/ironcyber/cover.webp", "type": {"uk": "Логотип і фірмовий стиль", "en": "Logo and visual identity"}, "about": {"uk": "Український стартап з кібербезпеки, спін-оф SET University. Створює симуляції атак на основі реальних інцидентів, які розробляють експерти з досвідом роботи в найбільш атакованій країні світу.", "en": "A Ukrainian cybersecurity startup spun off from SET University. It builds attack simulations based on real-world incidents, designed by experts with hands-on experience in the world’s most targeted country."}, "section": "identity", "rows": [
@@ -45,7 +49,7 @@ window.PROJECTS=[
    {"label": {"uk": "Пости й банери для сайту", "en": "Posts and website banners"}},
    {"strip": [{"image": "media/generation-h/25-post-1.webp", "size": [1080, 1350], "alt": {"uk": "Generation H, пост", "en": "Generation H post"}}, {"image": "media/generation-h/25-post-2.webp", "size": [1080, 1350], "alt": {"uk": "Generation H, пост", "en": "Generation H post"}}, {"image": "media/generation-h/25-site-spotlight.webp", "size": [1326, 801], "alt": {"uk": "Банер для сайту: Spotlight", "en": "Website banner: Spotlight"}}]},
    {"label": {"uk": "Рілз", "en": "Reels"}},
-   {"card": [9, 16], "strip": [{"video": "media/generation-h/25-reel-1.mp4", "poster": "media/generation-h/25-reel-1.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-2.mp4", "poster": "media/generation-h/25-reel-2.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-3.mp4", "poster": "media/generation-h/25-reel-3.jpg", "size": [720, 1280]}]},
+   {"items": [{"video": "media/generation-h/25-reel-1.mp4", "poster": "media/generation-h/25-reel-1.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-2.mp4", "poster": "media/generation-h/25-reel-2.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-3.mp4", "poster": "media/generation-h/25-reel-3.jpg", "size": [720, 1280]}], "spread": true},
    {"label": {"uk": "Відео з події", "en": "Event videos"}},
    {"card": [9, 16], "strip": [{"loop": "media/generation-h/25-clip-1.mp4", "poster": "media/generation-h/25-clip-1.jpg", "size": [720, 1280]}, {"loop": "media/generation-h/25-clip-2.mp4", "poster": "media/generation-h/25-clip-2.jpg", "size": [720, 1280]}, {"loop": "media/generation-h/25-clip-3.mp4", "poster": "media/generation-h/25-clip-3.jpg", "size": [720, 1280]}, {"loop": "media/generation-h/25-clip-4.mp4", "poster": "media/generation-h/25-clip-4.jpg", "size": [720, 1280]}, {"loop": "media/generation-h/25-clip-5.mp4", "poster": "media/generation-h/25-clip-5.jpg", "size": [720, 1280]}]},
    {"label": {"uk": "Фото з події", "en": "Event photos"}},
@@ -67,5 +71,7 @@ window.PROJECTS=[
    {"label": {"uk": "Промо-ролики", "en": "Promo videos"}},
    {"items": [{"video": "media/motion/set-1.mp4", "poster": "media/motion/set-1.jpg", "size": [1280, 720]}, {"video": "media/motion/startup-after-hours.mp4", "poster": "media/motion/startup-after-hours.jpg", "size": [1280, 720]}, {"video": "media/motion/set-2.mp4", "poster": "media/motion/set-2.jpg", "size": [1280, 720]}], "fit": true},
    {"label": {"uk": "Відгуки студентів", "en": "Student testimonials"}},
-   {"items": [{"video": "media/motion/review-ivchenko.mp4", "poster": "media/motion/review-ivchenko.jpg", "size": [720, 1280]}, {"video": "media/motion/review-tsap.mp4", "poster": "media/motion/review-tsap.jpg", "size": [720, 1280]}, {"video": "media/motion/review-samoilenko.mp4", "poster": "media/motion/review-samoilenko.jpg", "size": [720, 1280]}], "spread": true}]}
+   {"items": [{"video": "media/motion/review-ivchenko.mp4", "poster": "media/motion/review-ivchenko.jpg", "size": [720, 1280]}, {"video": "media/motion/review-tsap.mp4", "poster": "media/motion/review-tsap.jpg", "size": [720, 1280]}, {"video": "media/motion/review-samoilenko.mp4", "poster": "media/motion/review-samoilenko.jpg", "size": [720, 1280]}], "spread": true},
+   {"label": {"uk": "Рілзи для Generation H 2.0", "en": "Reels for Generation H 2.0"}},
+   {"items": [{"video": "media/generation-h/25-reel-1.mp4", "poster": "media/generation-h/25-reel-1.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-2.mp4", "poster": "media/generation-h/25-reel-2.jpg", "size": [720, 1280]}, {"video": "media/generation-h/25-reel-3.mp4", "poster": "media/generation-h/25-reel-3.jpg", "size": [720, 1280]}], "spread": true}]}
 ];
