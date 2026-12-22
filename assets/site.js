@@ -62,8 +62,9 @@
       /* рядок може бути об'єктом: {label:…} – підзаголовок, {strip:[…]} – стрічка, яку гортають убік */
       if(!Array.isArray(row)){
         if(row.label){s.appendChild(both(el('h3','rowlabel'),row.label));return}
-        var st=el('div','strip'),rail=el('div','rail');
-        row.strip.forEach(function(m){var b=media(m);b.style.flex='';rail.appendChild(b)});
+        var st=el('div','strip'+(row.card?' cards':'')),rail=el('div','rail');
+        /* card: усі картки стрічки одного розміру, напр. [3,4] */
+        row.strip.forEach(function(m){var b=media(m);b.style.flex='';if(row.card)b.style.aspectRatio=row.card.join('/');rail.appendChild(b)});
         st.appendChild(rail);
         ['p','n'].forEach(function(k){var b=el('button','sbtn '+k);b.dataset.l=k==='p'?'prev':'next';b.textContent=k==='p'?'‹':'›';
           b.onclick=function(){rail.scrollBy({left:(k==='p'?-1:1)*rail.clientWidth*.8,behavior:calm0?'auto':'smooth'})};st.appendChild(b)});

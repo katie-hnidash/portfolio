@@ -40,6 +40,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .strip{position:relative;margin-bottom:var(--gap)}
 .rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
 .rail .item{flex:0 0 auto;height:min(62vh,540px);scroll-snap-align:start}
+.strip.cards{margin-bottom:clamp(28px,3.4vw,56px)}
+.strip.cards .item{height:auto;width:calc((100vw - 2*var(--pad) - 4*var(--gap))/4.5)}
 .sbtn{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(29,17,64,.25);font-size:26px;line-height:1;display:none}
 .sbtn.p{left:-8px}.sbtn.n{right:-8px}
 @media(hover:hover){.sbtn{display:block}.at-start .sbtn.p,.at-end .sbtn.n{display:none}}
@@ -117,6 +119,7 @@ hr{border:0;border-top:1px solid #000;opacity:.2;width:140px!important;margin:66
  .row.swipe{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
  .row.swipe .item{width:68vw;scroll-snap-align:start}
  .rail .item{height:auto;width:72vw}
+ .strip.cards .item{width:44vw}
  .g{gap:8px}.t{gap:8px}
  .g.crop{grid-template-columns:1fr;gap:16px}
  .arr{top:auto;bottom:-18px;z-index:1}
