@@ -68,7 +68,11 @@
       /* {items:[…], fit:true} – кожне відео на весь екран; {items:[…], spread:true} – рівномірно по ширині */
       var extra='';if(row.items){extra=(row.fit?' fit':'')+(row.spread?' spread':'');row=row.items}
       if(!Array.isArray(row)){
-        if(row.label){s.appendChild(both(el('h3','rowlabel'+(row.stage?' stage':'')),row.label));return}
+        if(row.label){
+          var h3=el('h3','rowlabel'+(row.stage?' stage':''));
+          if(row.year){h3.appendChild(both(el('span'),row.label));var yr=el('span','yr');yr.textContent=row.year;h3.appendChild(yr)}
+          else both(h3,row.label);
+          s.appendChild(h3);return}
         var st=el('div','strip'+(row.card?' cards'+(row.card[0]>row.card[1]?' wide':''):'')),rail=el('div','rail');
         /* card: усі картки стрічки одного розміру, напр. [3,4] */
         row.strip.forEach(function(m){var b=media(m);b.style.flex='';if(row.card)b.style.aspectRatio=row.card.join('/');rail.appendChild(b)});
