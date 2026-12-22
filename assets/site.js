@@ -50,6 +50,7 @@
     }
     return box;
   }
+  var calm0=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var root=document.getElementById('projects');
   if(root)(window.PROJECTS||[]).forEach(function(p){
     var s=el('section','project'),h=el('header','ph'),d=el('div');
@@ -58,6 +59,18 @@
     if(p.about)d.appendChild(both(el('p','about'),p.about));
     h.appendChild(d);s.appendChild(h);
     p.rows.forEach(function(row){
+      /* рядок може бути об'єктом: {label:…} – підзаголовок, {strip:[…]} – стрічка, яку гортають убік */
+      if(!Array.isArray(row)){
+        if(row.label){s.appendChild(both(el('h3','rowlabel'),row.label));return}
+        var st=el('div','strip'),rail=el('div','rail');
+        row.strip.forEach(function(m){var b=media(m);b.style.flex='';rail.appendChild(b)});
+        st.appendChild(rail);
+        ['p','n'].forEach(function(k){var b=el('button','sbtn '+k);b.dataset.l=k==='p'?'prev':'next';b.textContent=k==='p'?'‹':'›';
+          b.onclick=function(){rail.scrollBy({left:(k==='p'?-1:1)*rail.clientWidth*.8,behavior:calm0?'auto':'smooth'})};st.appendChild(b)});
+        var upd=function(){st.classList.toggle('at-start',rail.scrollLeft<4);st.classList.toggle('at-end',rail.scrollLeft+rail.clientWidth>rail.scrollWidth-4)};
+        rail.addEventListener('scroll',upd,{passive:true});setTimeout(upd,0);addEventListener('resize',upd);
+        s.appendChild(st);return;
+      }
       var tall=row.length>1&&row.every(function(m){return m.size[0]<=m.size[1]});
       var w=el('div','row'+(tall?' swipe':'')),sum=row.reduce(function(a,m){return a+m.size[0]/m.size[1]},0);
       w.style.maxWidth='calc('+sum.toFixed(3)+' * 86vh)';
